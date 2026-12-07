@@ -6,6 +6,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -44,7 +45,7 @@ jobs:
         run: |
           keytool -genkey -v -keystore release-key.jks -alias kidskey -keyalg RSA -keysize 2048 -validity 10000 -storepass kidspuzzle123 -keypass kidspuzzle123 -dname "CN=Fayaz, OU=App, O=KidsPuzzle, L=Agra, S=UP, C=IN"
           chmod +x gradlew
-          ./gradlew assembleDebug bundleRelease \
+          ./gradlew assembleDebug bundleRelease --no-daemon --stacktrace \
             -Pandroid.injected.signing.store.file=$(pwd)/release-key.jks \
             -Pandroid.injected.signing.store.password=kidspuzzle123 \
             -Pandroid.injected.signing.key.alias=kidskey \
